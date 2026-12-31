@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build Debug APK",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File ${workspaceFolder}/build-apk.ps1",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Install APK to Connected Android Device",
+      "type": "shell",
+      "command": "C:\\Users\\haman\\.gemini\\antigravity\\scratch\\.toolchain\\android-sdk\\platform-tools\\adb.exe install -r ${workspaceFolder}/app/build/outputs/apk/debug/app-debug.apk",
+      "dependsOn": "Build Debug APK",
+      "problemMatcher": []
+    }
+  ]
+}
